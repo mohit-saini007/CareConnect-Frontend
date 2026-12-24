@@ -1,0 +1,155 @@
+.dashboard-container {
+  min-height: 100vh;
+  background: #f5f2ff;
+  font-family: 'Poppins', sans-serif;
+}
+
+.topbar {
+  background: #172747;
+  color: white;
+  padding: 20px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.topbar h2 {
+  font-size: 24px;
+}
+
+.topbar nav {
+  display: flex;
+  gap: 28px;
+}
+
+.topbar a {
+  color: white;
+  font-size: 14px;
+}
+
+.dashboard-content {
+  width: 88%;
+  max-width: 1200px;
+  margin: 40px auto;
+}
+
+.welcome-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.welcome-section h1 {
+  color: #172747;
+  font-size: 30px;
+  margin-bottom: 8px;
+}
+
+.welcome-section p {
+  color: #777;
+  font-size: 14px;
+}
+
+.welcome-section button {
+  background: #7256c9;
+  color: white;
+  border: none;
+  padding: 13px 22px;
+  border-radius: 6px;
+  font-weight: 600;
+}
+
+.stats-section {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  margin-bottom: 30px;
+}
+
+.stat-card {
+  background: white;
+  padding: 25px;
+  border-radius: 9px;
+  border-left: 5px solid #9178df;
+}
+
+.stat-card h3 {
+  color: #555;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.stat-card h1 {
+  color: #172747;
+  font-size: 32px;
+  margin: 12px 0 5px;
+}
+
+.stat-card p {
+  color: #999;
+  font-size: 12px;
+}
+
+.dashboard-card {
+  background: white;
+  padding: 28px;
+  border-radius: 9px;
+}
+
+.dashboard-card h2 {
+  color: #172747;
+  margin-bottom: 22px;
+}
+
+.action-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.action-item {
+  background: #f5f2ff;
+  padding: 22px;
+  border-radius: 8px;
+}
+
+.action-item h3 {
+  color: #172747;
+  margin-bottom: 10px;
+}
+
+.action-item p {
+  color: #777;
+  font-size: 13px;
+  line-height: 1.6;
+  margin-bottom: 15px;
+}
+
+.action-item a {
+  color: #7256c9;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+@media (max-width: 768px) {
+  .topbar {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .topbar nav {
+    gap: 15px;
+  }
+
+  .welcome-section {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+  }
+
+  .stats-section,
+  .action-list {
+    grid-template-columns: 1fr;
+  }
+}

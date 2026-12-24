@@ -1,0 +1,91 @@
+<div class="register-container">
+
+  <div class="register-left">
+    <h1>CareConnect</h1>
+    <h2>Start Building Your Future Today!</h2>
+    <p>
+      Create your account and become part of a platform
+      that connects students with career opportunities.
+    </p>
+
+    <div class="register-info">
+      <h3>One Platform, Many Opportunities</h3>
+      <p>Discover internships, jobs and professional connections.</p>
+    </div>
+  </div>
+
+  <div class="register-right">
+    <div class="register-card">
+
+      <h2>Create Account</h2>
+      <p class="subtitle">Register to get started with CareConnect</p>
+
+      <form (ngSubmit)="registerUser()" novalidate>
+
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text"
+                 name="fullName"
+                 [(ngModel)]="userData.fullName">
+        </div>
+
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email"
+                 name="email"
+                 [(ngModel)]="userData.email">
+        </div>
+
+       <div class="form-group">
+  <label>Password</label>
+
+  <div class="password-wrapper">
+    <input
+      [type]="showPassword ? 'text' : 'password'"
+      name="password"
+      [(ngModel)]="userData.password"
+      placeholder="Create a password">
+
+    <button
+      type="button"
+      class="eye-button"
+      (click)="showPassword = !showPassword">
+      {{ showPassword ? 'Hide' : 'Show' }}
+    </button>
+  </div>
+</div>
+
+        <div class="form-group">
+          <label>Select Role</label>
+          <select name="role" [(ngModel)]="userData.role">
+            <option value="">Choose your role</option>
+            <option value="STUDENT">Student</option>
+            <option value="RECRUITER">Recruiter</option>
+          </select>
+        </div>
+
+        <p class="success-message" *ngIf="message">
+          {{ message }}
+        </p>
+
+        <p class="error-message" *ngIf="errorMessage">
+          {{ errorMessage }}
+        </p>
+
+        <button type="submit">
+          Create Account
+        </button>
+
+      </form>
+
+      <p class="login-link">
+        Already have an account?
+        <a routerLink="/login">Login Here</a>
+      </p>
+
+      <a class="home-link" routerLink="/">← Back to Home</a>
+
+    </div>
+  </div>
+
+</div>

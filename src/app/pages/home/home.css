@@ -1,0 +1,207 @@
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 6%;
+  background: white;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.logo {
+  font-size: 23px;
+  font-weight: 700;
+  color: #5836b8;
+}
+
+nav {
+  display: flex;
+  gap: 28px;
+}
+
+nav a {
+  color: #333;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+nav a:hover {
+  color: #5836b8;
+}
+
+.nav-buttons {
+  display: flex;
+  gap: 12px;
+}
+
+button {
+  border: none;
+  border-radius: 6px;
+  padding: 11px 22px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.login-btn {
+  background: white;
+  color: #5836b8;
+  border: 1px solid #5836b8;
+}
+
+.register-btn,
+.hero-buttons button {
+  background: #5836b8;
+  color: white;
+}
+
+.hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 90px 8%;
+  background: #f2efff;
+  gap: 50px;
+}
+
+.hero-content {
+  max-width: 570px;
+}
+
+.tagline {
+  color: #5836b8;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.hero h1 {
+  font-size: 46px;
+  line-height: 1.25;
+  margin: 20px 0;
+  color: #202044;
+}
+
+.hero h1 span {
+  color: #5836b8;
+}
+
+.hero-content p {
+  color: #626276;
+  line-height: 1.8;
+  max-width: 500px;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 15px;
+  margin-top: 28px;
+}
+
+.secondary-btn {
+  background: white !important;
+  color: #5836b8 !important;
+  border: 1px solid #5836b8 !important;
+}
+
+.hero-side {
+  width: 350px;
+}
+
+.feature-box {
+  background: white;
+  padding: 22px;
+  margin-bottom: 15px;
+  border-radius: 9px;
+  border-left: 5px solid #5836b8;
+}
+
+.feature-box h2 {
+  color: #5836b8;
+  font-size: 18px;
+  margin-bottom: 8px;
+}
+
+.feature-box p {
+  color: #666;
+  font-size: 14px;
+}
+
+.about-section {
+  text-align: center;
+  padding: 65px 8%;
+}
+
+.about-section h2 {
+  font-size: 28px;
+  color: #202044;
+}
+
+.about-section > p {
+  color: #666;
+  margin-top: 12px;
+}
+
+.about-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  margin-top: 35px;
+}
+
+.about-card {
+  background: white;
+  border: 1px solid #eee;
+  padding: 30px 20px;
+  border-radius: 9px;
+}
+
+.about-card h3 {
+  color: #5836b8;
+  margin-bottom: 12px;
+}
+
+.about-card p {
+  color: #666;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+footer {
+  text-align: center;
+  padding: 30px;
+  background: #202044;
+  color: white;
+}
+
+footer p {
+  margin-top: 8px;
+  font-size: 13px;
+}
+
+@media (max-width: 768px) {
+  .navbar {
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  nav {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .hero {
+    flex-direction: column;
+    padding: 55px 7%;
+  }
+
+  .hero h1 {
+    font-size: 34px;
+  }
+
+  .hero-side {
+    width: 100%;
+  }
+
+  .about-cards {
+    grid-template-columns: 1fr;
+  }
+}

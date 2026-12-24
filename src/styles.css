@@ -1,0 +1,43 @@
+/* You can add global styles to this file, and also import other style files */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: #f8f8fc;
+  color: #202044;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  text-decoration: none;
+}
+
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: auto;
+}
+
+:root {
+  --purple: #5836b8;
+  --light-purple: #eee9ff;
+  --green: #169b69;
+  --light-green: #e4f6eb;
+  --orange: #f59e0b;
+  --cream: #fff4df;
+  --navy: #172747;
+  --white: #ffffff;
+}

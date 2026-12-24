@@ -1,0 +1,125 @@
+<div class="jobs-container">
+
+  <header class="topbar">
+    <h2>CareConnect</h2>
+
+    <nav>
+      <a routerLink="/">Home</a>
+      <a routerLink="/student-dashboard">Dashboard</a>
+      <a routerLink="/login">Logout</a>
+    </nav>
+  </header>
+
+  <main class="jobs-content">
+
+    <section class="page-heading">
+      <h1>Find Your Next Opportunity</h1>
+      <p>Explore jobs and internships to start building your career.</p>
+    </section>
+
+    <!-- Search Section -->
+    <section class="search-section">
+
+      <input
+        type="text"
+        placeholder="Search by job title or company"
+        [(ngModel)]="searchKeyword"
+        (keyup.enter)="searchJobs()">
+
+      <select [(ngModel)]="selectedJobType">
+        <option value="">All Job Types</option>
+        <option value="FULL_TIME">Full Time</option>
+        <option value="INTERNSHIP">Internship</option>
+        <option value="PART_TIME">Part Time</option>
+      </select>
+
+      <button (click)="searchJobs()" [disabled]="isLoading">
+        {{ isLoading ? 'Searching...' : 'Search' }}
+      </button>
+
+      <button class="clear-btn" (click)="clearSearch()">
+        Clear
+      </button>
+
+    </section>
+
+    <!-- Loading -->
+    <p *ngIf="isLoading" class="status-message">
+      Loading jobs...
+    </p>
+
+    <!-- Error -->
+    <p *ngIf="errorMessage" class="error-message">
+      {{ errorMessage }}
+    </p>
+
+
+    <div class="application-success" *ngIf="applicationMessage">
+  {{ applicationMessage }}
+  <a routerLink="/applications">View My Applications</a>
+</div>
+
+<div class="application-error" *ngIf="applicationError">
+  {{ applicationError }}
+</div>
+
+    <!-- Jobs List -->
+    <section class="jobs-list" *ngIf="!isLoading">
+
+      <div class="job-card" *ngFor="let job of jobs">
+
+        <div class="job-header">
+
+          <div>
+            <h2>{{ job.title || job.jobTitle }}</h2>
+            <p class="company">{{ job.companyName }}</p>
+          </div>
+
+          <span class="job-type">
+            {{ job.jobType }}
+          </span>
+
+        </div>
+
+        <div class="job-details">
+
+          <span>📍 {{ job.location || 'Not specified' }}</span>
+          
+<span>💰 ₹{{ job.salaryRange || 'Not specified' }}</span>
+
+          <span>
+            🎓 {{ job.experience || 'Not specified' }}
+          </span>
+
+        </div>
+
+        <p class="description">
+          {{ job.description }}
+        </p>
+<button
+  class="apply-btn"
+  (click)="applyForJob(job.id)"
+  [disabled]="applyingJobId === job.id || appliedJobIds.includes(job.id)">
+
+  {{
+    appliedJobIds.includes(job.id)
+      ? 'Applied'
+      : applyingJobId === job.id
+        ? 'Applying...'
+        : 'Apply Now'
+  }}
+
+</button>
+
+      </div>
+
+      <div *ngIf="jobs.length === 0" class="no-jobs">
+        <h3>No jobs found!</h3>
+        <p>Try searching with another keyword or job type.</p>
+      </div>
+
+    </section>
+
+  </main>
+
+</div>

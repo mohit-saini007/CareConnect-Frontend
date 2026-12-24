@@ -1,0 +1,149 @@
+<div class="applications-container">
+
+  <!-- Header -->
+  <header class="topbar">
+    <h2>CareConnect</h2>
+
+    <nav>
+      <a routerLink="/">Home</a>
+
+      <a *ngIf="userRole === 'STUDENT'"
+         routerLink="/student-dashboard">
+        Dashboard
+      </a>
+
+      <a *ngIf="userRole === 'RECRUITER'"
+         routerLink="/recruiter-dashboard">
+        Dashboard
+      </a>
+
+      <a routerLink="/jobs" *ngIf="userRole === 'STUDENT'">
+        Find Jobs
+      </a>
+
+      <a routerLink="/login">Logout</a>
+    </nav>
+  </header>
+
+  <main class="applications-content">
+
+    <!-- Heading -->
+    <section class="page-heading">
+      <h1>
+        {{ userRole === 'STUDENT' ? 'My Applications' : 'Received Applications' }}
+      </h1>
+
+      <p>
+        {{ userRole === 'STUDENT'
+          ? 'Track the progress of your job applications.'
+          : 'Review applications submitted for your posted jobs.' }}
+      </p>
+    </section>
+
+    <!-- Messages -->
+    <div class="success-message" *ngIf="successMessage">
+      {{ successMessage }}
+    </div>
+
+    <div class="error-message" *ngIf="errorMessage">
+      {{ errorMessage }}
+    </div>
+
+    <!-- Loading -->
+    <div class="loading" *ngIf="isLoading">
+      Loading applications...
+    </div>
+
+    <!-- Applications -->
+    <section class="applications-list" *ngIf="!isLoading">
+
+      <div class="application-card"
+           *ngFor="let application of applications">
+
+        <div class="card-header">
+
+          <div>
+            <h2>{{ application.jobTitle }}</h2>
+            <p class="company">{{ application.companyName }}</p>
+          </div>
+
+          <span class="status"
+                [ngClass]="application.status?.toLowerCase()">
+            {{ application.status }}
+          </span>
+
+        </div>
+
+        <!-- Student Details for Recruiter -->
+        <div class="student-details" *ngIf="userRole === 'RECRUITER'">
+          <p><strong>Student:</strong> {{ application.studentName }}</p>
+          <p><strong>Email:</strong> {{ application.studentEmail }}</p>
+        </div>
+
+        <div class="application-info">
+          <p>
+            <strong>Application ID:</strong>
+            #{{ application.id }}
+          </p>
+
+          <p>
+            <strong>Applied On:</strong>
+            {{ application.appliedAt | date:'dd MMM yyyy' }}
+          </p>
+        </div>
+
+        <!-- Recruiter Actions -->
+        <div class="actions" *ngIf="userRole === 'RECRUITER' &&
+                                    application.status === 'PENDING'">
+
+          <button class="accept-btn"
+                  (click)="updateStatus(application.id, 'ACCEPTED')">
+            Accept
+          </button>
+
+          <button class="reject-btn"
+                  (click)="updateStatus(application.id, 'REJECTED')">
+            Reject
+          </button>
+
+        </div>
+
+        <!-- Student Actions -->
+        <div class="actions" *ngIf="userRole === 'STUDENT' &&
+                                    application.status === 'PENDING'">
+
+          <button class="withdraw-btn"
+                  (click)="withdrawApplication(application.id)">
+            Withdraw Application
+          </button>
+
+        </div>
+
+      </div>
+
+      <!-- Empty State -->
+      <div class="empty-state" *ngIf="applications.length === 0">
+
+        <h2>No Applications Found</h2>
+
+        <p *ngIf="userRole === 'STUDENT'">
+          You haven't applied for any jobs yet.
+        </p>
+
+        <p *ngIf="userRole === 'RECRUITER'">
+          No students have applied for your jobs yet.
+        </p>
+
+        <a routerLink="/jobs"
+           class="browse-btn"
+           *ngIf="userRole === 'STUDENT'">
+          Browse Jobs
+        </a>
+
+      </div>
+
+    </section>
+
+  </main>
+
+</div>

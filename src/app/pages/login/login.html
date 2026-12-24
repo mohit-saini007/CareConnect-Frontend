@@ -1,0 +1,81 @@
+<div class="login-container">
+
+  <div class="login-left">
+    <h1>CareConnect</h1>
+    <h2>Your Career Journey Starts Here!</h2>
+
+    <p>
+      Discover exciting job opportunities, internships
+      and connect with companies to build your future.
+    </p>
+
+    <div class="login-info">
+      <h3>Find Opportunities</h3>
+      <p>Explore jobs that match your skills and interests.</p>
+    </div>
+  </div>
+
+  <div class="login-right">
+
+    <div class="login-card">
+
+      <h2>Welcome Back!</h2>
+      <p class="subtitle">Login to continue to CareConnect</p>
+
+      <form (ngSubmit)="loginUser()" novalidate>
+
+        <div class="form-group">
+          <label>Email Address</label>
+
+          <input
+            type="email"
+            name="email"
+            [(ngModel)]="loginData.email"
+            placeholder="Enter your email">
+        </div>
+
+        <div class="form-group">
+          <label>Password</label>
+
+          <div class="password-wrapper">
+
+            <input
+              [type]="showPassword ? 'text' : 'password'"
+              name="password"
+              [(ngModel)]="loginData.password"
+              placeholder="Enter your password">
+
+            <button
+              type="button"
+              class="eye-button"
+              (click)="showPassword = !showPassword">
+
+              {{ showPassword ? 'Hide' : 'Show' }}
+
+            </button>
+
+          </div>
+        </div>
+
+        <p class="error-message" *ngIf="errorMessage">
+          {{ errorMessage }}
+        </p>
+
+        <button type="submit" [disabled]="isLoading">
+          {{ isLoading ? 'Logging in...' : 'Login' }}
+        </button>
+
+      </form>
+
+      <p class="register-link">
+        Don't have an account?
+        <a routerLink="/register">Create Account</a>
+      </p>
+
+      <a class="home-link" routerLink="/">← Back to Home</a>
+
+    </div>
+
+  </div>
+
+</div>

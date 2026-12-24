@@ -1,0 +1,250 @@
+.applications-container {
+  min-height: 100vh;
+  background: #f4f3fa;
+}
+
+/* Header */
+
+.topbar {
+  background: #ffffff;
+  padding: 18px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #e5e2ef;
+}
+
+.topbar h2 {
+  color: #5836b8;
+  font-size: 25px;
+}
+
+.topbar nav {
+  display: flex;
+  gap: 25px;
+}
+
+.topbar nav a {
+  color: #333;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.topbar nav a:hover {
+  color: #5836b8;
+}
+
+/* Main Content */
+
+.applications-content {
+  width: 86%;
+  max-width: 1100px;
+  margin: 45px auto;
+}
+
+.page-heading {
+  margin-bottom: 30px;
+}
+
+.page-heading h1 {
+  font-size: 30px;
+  color: #172747;
+  margin-bottom: 8px;
+}
+
+.page-heading p {
+  color: #777;
+  font-size: 14px;
+}
+
+/* Application Cards */
+
+.application-card {
+  background: #ffffff;
+  padding: 25px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  border: 1px solid #e5e2ef;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.card-header h2 {
+  color: #172747;
+  font-size: 20px;
+  margin-bottom: 5px;
+}
+
+.company {
+  color: #777;
+  font-size: 14px;
+}
+
+/* Status */
+
+.status {
+  padding: 7px 14px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.status.pending {
+  background: #fff3cd;
+  color: #856404;
+}
+
+.status.accepted {
+  background: #d4edda;
+  color: #155724;
+}
+
+.status.rejected {
+  background: #f8d7da;
+  color: #721c24;
+}
+
+.status.withdrawn {
+  background: #e2e3e5;
+  color: #383d41;
+}
+
+/* Details */
+
+.student-details,
+.application-info {
+  margin-bottom: 18px;
+}
+
+.student-details p,
+.application-info p {
+  color: #555;
+  font-size: 14px;
+  margin-bottom: 9px;
+}
+
+/* Buttons */
+
+.actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 15px;
+}
+
+.actions button,
+.browse-btn {
+  border: none;
+  padding: 10px 18px;
+  border-radius: 5px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.accept-btn {
+  background: #169b69;
+  color: white;
+}
+
+.reject-btn {
+  background: #dc3545;
+  color: white;
+}
+
+.withdraw-btn {
+  background: #5836b8;
+  color: white;
+}
+
+.accept-btn:hover,
+.reject-btn:hover,
+.withdraw-btn:hover {
+  opacity: 0.85;
+}
+
+/* Empty State */
+
+.empty-state {
+  background: white;
+  padding: 55px 20px;
+  text-align: center;
+  border-radius: 10px;
+  border: 1px solid #e5e2ef;
+}
+
+.empty-state h2 {
+  color: #172747;
+  margin-bottom: 10px;
+}
+
+.empty-state p {
+  color: #777;
+  margin-bottom: 20px;
+}
+
+.browse-btn {
+  display: inline-block;
+  background: #5836b8;
+  color: white;
+}
+
+/* Messages */
+
+.success-message {
+  background: #d4edda;
+  color: #155724;
+  padding: 12px;
+  margin-bottom: 18px;
+  border-radius: 5px;
+}
+
+.error-message {
+  background: #f8d7da;
+  color: #721c24;
+  padding: 12px;
+  margin-bottom: 18px;
+  border-radius: 5px;
+}
+
+.loading {
+  padding: 30px;
+  text-align: center;
+  color: #5836b8;
+}
+
+/* Responsive */
+
+@media (max-width: 650px) {
+
+  .topbar {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .topbar nav {
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .applications-content {
+    width: 92%;
+  }
+
+  .card-header {
+    align-items: flex-start;
+    gap: 12px;
+    flex-direction: column;
+  }
+
+  .actions {
+    flex-wrap: wrap;
+  }
+
+}
