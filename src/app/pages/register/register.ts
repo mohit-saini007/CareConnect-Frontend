@@ -1,5 +1,5 @@
 
-import { Component } from '@angular/core';
+import { Component, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
@@ -29,8 +29,9 @@ export class Register {
 
   constructor(
     private authService: AuthService,
-    private router: Router
-  ) { }
+    private router: Router,
+    private cdr: ChangeDetectorRef
+  ) {}
 
   registerUser() {
 
@@ -44,6 +45,7 @@ export class Register {
       !this.userData.role
     ) {
       this.errorMessage = 'Please fill in all fields.';
+      this.cdr.detectChanges();
       return;
     }
 
@@ -51,9 +53,10 @@ export class Register {
 
     this.authService.register(this.userData).subscribe({
 
-      next: (response) => {
+      next: () => {
         this.isLoading = false;
         this.message = 'Registration successful! Redirecting to login...';
+        this.cdr.detectChanges();
 
         setTimeout(() => {
           this.router.navigate(['/login']);
@@ -62,29 +65,23 @@ export class Register {
 
       error: (error: HttpErrorResponse) => {
 
-        console.log('Registration error:', error);
-        console.log('Error status:', error.status);
-        console.log('Error response:', error.error);
-
         this.isLoading = false;
 
         if (error.status === 409) {
           this.errorMessage =
             'This email is already registered. Please use another email.';
-        }
-        else if (error.status === 400) {
+        } else if (error.status === 400) {
           this.errorMessage =
             error.error?.message ||
             error.error?.email ||
             'Please check your registration details.';
-        }
-        else {
+        } else {
           this.errorMessage =
             error.error?.message ||
             'Registration failed. Please try again.';
         }
 
-        console.log('Displayed error message:', this.errorMessage);
+        this.cdr.detectChanges();
       }
 
     });

@@ -20,6 +20,19 @@
       <h2>Create Account</h2>
       <p class="subtitle">Register to get started with CareConnect</p>
 
+      
+<div class="form-messages">
+
+  <div *ngIf="message" class="success-message">
+    {{ message }}
+  </div>
+
+  <div *ngIf="errorMessage" class="error-message">
+    {{ errorMessage }}
+  </div>
+
+</div>
+
       <form (ngSubmit)="registerUser()" novalidate>
 
         <div class="form-group">
@@ -64,13 +77,7 @@
           </select>
         </div>
 
-        <p class="success-message" *ngIf="message">
-          {{ message }}
-        </p>
 
-        <p class="error-message" *ngIf="errorMessage">
-          {{ errorMessage }}
-        </p>
 <button type="submit" [disabled]="isLoading">
   {{ isLoading ? 'Creating Account...' : 'Create Account' }}
 </button>
