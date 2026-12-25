@@ -7,7 +7,7 @@ import { Observable } from 'rxjs';
 })
 export class AuthService {
 
-  private apiUrl = 'http://localhost:8080/api/users';
+  private apiUrl = 'https://careconnect-backend-production-fdc77288.up.railway.app/api/users';
 
   constructor(private http: HttpClient) { }
 

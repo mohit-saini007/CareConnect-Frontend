@@ -43,7 +43,7 @@ export class RecruiterDashboard implements OnInit {
     this.cdr.detectChanges();
 
     this.http.get<any[]>(
-      'http://localhost:8080/api/jobs/my-jobs',
+      'https://careconnect-backend-production-fdc77288.up.railway.app/api/jobs/my-jobs',
       { headers }
     ).subscribe({
 

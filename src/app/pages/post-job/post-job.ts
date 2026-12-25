@@ -13,7 +13,7 @@ import { HttpClient, HttpHeaders } from '@angular/common/http';
 })
 export class PostJob {
 
-  private apiUrl = 'http://localhost:8080/api/jobs';
+  private apiUrl = 'https://careconnect-backend-production-fdc77288.up.railway.app/api/jobs';
 
   jobData = {
     title: '',

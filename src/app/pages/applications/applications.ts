@@ -12,7 +12,7 @@ import { RouterLink } from '@angular/router';
 })
 export class Applications implements OnInit {
 
-  private apiUrl = 'http://localhost:8080/api/applications';
+  private apiUrl = 'https://careconnect-backend-production-fdc77288.up.railway.app/api/applications';
 
   applications: any[] = [];
 

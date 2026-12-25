@@ -14,8 +14,8 @@ import { HttpClient, HttpHeaders } from '@angular/common/http';
 })
 export class Jobs implements OnInit {
 
-  private apiUrl = 'http://localhost:8080/api/jobs';
-  private applicationUrl = 'http://localhost:8080/api/applications';
+  private apiUrl = 'https://careconnect-backend-production-fdc77288.up.railway.app/api/jobs';
+  private applicationUrl = 'https://careconnect-backend-production-fdc77288.up.railway.app/api/applications';
 
   searchKeyword = '';
   selectedJobType = '';
