@@ -71,10 +71,9 @@
         <p class="error-message" *ngIf="errorMessage">
           {{ errorMessage }}
         </p>
-
-        <button type="submit">
-          Create Account
-        </button>
+<button type="submit" [disabled]="isLoading">
+  {{ isLoading ? 'Creating Account...' : 'Create Account' }}
+</button>
 
       </form>
 

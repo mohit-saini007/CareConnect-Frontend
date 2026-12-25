@@ -1,7 +1,9 @@
+
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
+import { HttpErrorResponse } from '@angular/common/http';
 import { AuthService } from '../../services/auth.service';
 
 @Component({
@@ -31,7 +33,6 @@ export class Register {
   ) { }
 
   registerUser() {
-    // alert('Registration button is working!');
 
     this.message = '';
     this.errorMessage = '';
@@ -59,13 +60,31 @@ export class Register {
         }, 1500);
       },
 
-      error: (error) => {
+      error: (error: HttpErrorResponse) => {
+
+        console.log('Registration error:', error);
+        console.log('Error status:', error.status);
+        console.log('Error response:', error.error);
+
         this.isLoading = false;
 
-        this.errorMessage =
-          error.error?.message ||
-          error.error?.email ||
-          'Registration failed. Please check your details and try again.';
+        if (error.status === 409) {
+          this.errorMessage =
+            'This email is already registered. Please use another email.';
+        }
+        else if (error.status === 400) {
+          this.errorMessage =
+            error.error?.message ||
+            error.error?.email ||
+            'Please check your registration details.';
+        }
+        else {
+          this.errorMessage =
+            error.error?.message ||
+            'Registration failed. Please try again.';
+        }
+
+        console.log('Displayed error message:', this.errorMessage);
       }
 
     });
