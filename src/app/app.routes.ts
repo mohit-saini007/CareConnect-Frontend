@@ -8,6 +8,7 @@ import { RecruiterDashboard } from './pages/recruiter-dashboard/recruiter-dashbo
 import { Jobs } from './pages/jobs/jobs';
 import { PostJob } from './pages/post-job/post-job';
 import { Applications } from './pages/applications/applications';
+import { Profile } from './pages/profile/profile';
 
 export const routes: Routes = [
   { path: '', component: Home },
@@ -19,5 +20,6 @@ export const routes: Routes = [
   { path: 'jobs', component: Jobs },
   { path: 'post-job', component: PostJob },
   { path: 'applications', component: Applications },
+  { path: 'profile', component: Profile },
   { path: '**', redirectTo: '' }
 ];
